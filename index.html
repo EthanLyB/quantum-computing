@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Frontiers | Intelligence Portal</title>
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* CORE THEME - FORCING COLORS */
+        :root {
+            --obsidian: #050a14;
+            --neon-cyan: #00f2ff;
+            --heritage-gold: #c5a059;
+            --deep-navy: #0a1122;
+            --soft-white: #e0e6ed;
+            --red-alert: #ff4d4d;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background-color: #050a14 !important;
+            color: #e0e6ed !important;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 { margin: 0; color: #ffffff; }
+
+        .cyan-gold-gradient {
+            background: linear-gradient(to right, #00f2ff, #c5a059);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            background-color: #050a14;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--neon-cyan); }
+
+        header { text-align: center; padding: 80px 0 40px 0; }
+
+        .badge {
+            display: inline-block;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            background: rgba(0, 242, 255, 0.05);
+        }
+
+        .hero-title { font-size: 3.5rem; line-height: 1.1; margin-bottom: 24px; }
+
+        /* PODCAST HUB */
+        .podcast-hub {
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            border: 2px solid var(--heritage-gold);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audio-player-wrapper {
+            background: rgba(0,0,0,0.4);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 25px;
+        }
+
+        audio { width: 100%; height: 40px; border-radius: 10px; }
+
+        .source-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        @media (min-width: 768px) { .source-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+        .source-link {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 12px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .source-link:hover {
+            background: rgba(0, 242, 255, 0.1);
+            border-color: var(--neon-cyan);
+            transform: translateY(-2px);
+        }
+
+        .source-link i { color: var(--heritage-gold); font-size: 1.2rem; }
+        .source-link div { display: flex; flex-direction: column; }
+        .source-link span.label { color: #94a3b8; font-size: 10px; text-transform: uppercase; }
+        .source-link span.title { color: #fff; font-size: 13px; font-weight: 600; }
+
+        /* VIDEO EMBED */
+        .video-wrapper {
+            background: #0a1122;
+            border-radius: 30px;
+            padding: 20px;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            margin: 40px 0;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* WIKI EMBED SECTION */
+        .wiki-section {
+            background-color: #0a1122;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .wiki-header {
+            background-color: #112240;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .wiki-iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            background: white;
+        }
+
+        /* ALABAMA BOX */
+        .alabama-box {
+            background: rgba(0, 242, 255, 0.03);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            border-radius: 30px;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        @media (min-width: 768px) { .alabama-box { flex-direction: row; align-items: center; } }
+
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 80px;
+        }
+
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 2.5rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <div class="cyan-gold-gradient" style="font-size: 1.5rem;">QUANTUM FRONTIERS</div>
+            <div class="nav-links">
+                <a href="#podcast-hub">Podcast Hub</a>
+                <a href="#visual-brief">Visual Lab</a>
+                <a href="#wiki-library">Library</a>
+                <a href="#alabama">Alabama</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container">
+        <div class="badge">Southeastern Quantum Intelligence</div>
+        <h1 class="hero-title text-white">Quantum <span class="cyan-gold-gradient">Intelligence</span></h1>
+        <p style="color: #94a3b8; max-width: 650px; margin: 0 auto; line-height: 1.6;">Technical briefings on the evolution of computation, agricultural simulation, and Huntsville's post-quantum defensive infrastructure.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- PODCAST HUB -->
+        <section id="podcast-hub">
+            <div class="section-title">
+                <h2 class="text-white"><i class="fa-solid fa-tower-broadcast text-heritage-gold mr-3"></i> Intelligence Deep Dive</h2>
+            </div>
+            <div class="podcast-hub">
+                <div style="display: flex; flex-direction: column; gap: 30px;">
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div style="width: 70px; height: 70px; border-radius: 50%; background: var(--heritage-gold); display: flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-microphone-lines text-obsidian text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.5rem; color: #fff;">Fertilizer & Missile Defense</h3>
+                            <p style="color: var(--heritage-gold); font-family: monospace; font-weight: bold; font-size: 0.8rem;">REF_ID: QUANTUM_AL_DEFENSE.M4A</p>
+                        </div>
+                    </div>
+                    
+                    <p style="color: #94a3b8; line-height: 1.8; font-size: 1.05rem; border-left: 3px solid var(--heritage-gold); padding-left: 20px; margin: 0;">
+                        An analysis of quantum interference applications: from biological nitrogen fixation (FeMoco) to real-time trajectory optimization for Huntsville missile defense systems.
+                    </p>
+
+                    <div class="audio-player-wrapper">
+                        <audio controls>
+                            <source src="http://googleusercontent.com/file_content/1" type="audio/x-m4a">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 10px; color: #64748b; font-family: monospace;">
+                            <span>STATUS: LIVE_ENCRYPTED_STREAM</span>
+                            <span class="text-cyan-400">PQC_READY: YES</span>
+                        </div>
+                    </div>
+
+                    <!-- EXTERNAL SOURCES -->
+                    <div>
+                        <h4 style="color: #fff; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; opacity: 0.7;">Verified Research Sources</h4>
+                        <div class="source-grid">
+                            <a href="https://newsroom.ibm.com/2024-08-13-ibm-developed-algorithms-announced-as-worlds-first-post-quantum-cryptography-standards" target="_blank" class="source-link">
+                                <i class="fa-solid fa-microchip"></i>
+                                <div>
+                                    <span class="label">IBM Newsroom</span>
+                                    <span class="title">PQC Standards</span>
+                                </div>
+                            </a>
+                            <a href="https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf" target="_blank" class="source-link">
+                                <i class="fa-solid fa-file-shield"></i>
+                                <div>
+                                    <span class="label">NIST Pubs</span>
+                                    <span class="title">PQC Guidelines</span>
+                                </div>
+                            </a>
+                            <a href="https://research.google/blog/a-verifiable-quantum-advantage/" target="_blank" class="source-link">
+                                <i class="fa-brands fa-google"></i>
+                                <div>
+                                    <span class="label">Google Research</span>
+                                    <span class="title">Quantum Advantage</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISUAL LAB (VIDEO) -->
+        <section id="visual-brief">
+            <div class="section-title">
+                <h2 class="text-white">Technical <span class="text-cyan-400">Visuals</span></h2>
+                <p style="color: #94a3b8;">High-level overview of Quantum Computing mechanics.</p>
+            </div>
+            <div class="video-wrapper">
+                <div class="video-container">
+                    <iframe 
+                        src="https://www.youtube-nocookie.com/embed/JhHMJCUmq28?rel=0" 
+                        title="Quantum Computers Explained" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- WIKI LIBRARY -->
+        <section id="wiki-library" style="margin-top: 80px;">
+            <div class="section-title">
+                <h2 class="text-white">The <span class="text-heritage-gold">Library</span></h2>
+                <p style="color: #94a3b8;">Live data retrieval on Quantum Computation fundamentals.</p>
+            </div>
+            <div class="wiki-section">
+                <div class="wiki-header">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-book-open text-cyan-400"></i>
+                        <span style="font-weight: bold; color: #fff; font-size: 0.8rem; letter-spacing: 1px;">DATA_NODE: QUANTUM_ALGORITHMS</span>
+                    </div>
+                    <div style="display: flex; gap: 5px;">
+                        <div style="width: 10px; height: 10px; border-radius: 50%; background: #ff5f56;"></div>
+                        <div style="width: 10px; height: 10px; border-radius: 50%; background: #27c93f;"></div>
+                    </div>
+                </div>
+                <iframe class="wiki-iframe" src="https://en.m.wikipedia.org/wiki/Quantum_computing"></iframe>
+            </div>
+        </section>
+
+        <!-- ALABAMA SECTION -->
+        <section id="alabama">
+            <div class="alabama-box">
+                <div style="flex: 1;">
+                    <h2 style="font-size: 2.2rem; color: #fff; margin-bottom: 20px;">The <span style="color: var(--heritage-gold);">Rocket City</span> Shield</h2>
+                    <p style="color: #94a3b8; font-size: 1.05rem; line-height: 1.7; margin-bottom: 30px;">
+                        Huntsville is at the epicenter of the PQC transition. From Redstone Arsenal to UAH, North Alabama is implementing the **Kyber** and **Dilithium** algorithms to ensure local military and space infrastructure remains immune to future decryption threats.
+                    </p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <div style="padding: 10px 18px; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); border-radius: 8px; font-size: 11px; font-weight: bold;">UAH QUANTUM HUB</div>
+                        <div style="padding: 10px 18px; border: 1px solid var(--heritage-gold); color: var(--heritage-gold); border-radius: 8px; font-size: 11px; font-weight: bold;">REDSTONE DEFENSE</div>
+                    </div>
+                </div>
+                <div style="flex: 1; display: flex; justify-content: center;">
+                    <i class="fa-solid fa-shield-virus text-9xl" style="color: var(--heritage-gold); opacity: 0.3;"></i>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="cyan-gold-gradient" style="font-size: 1.3rem; margin-bottom: 12px;">QUANTUM FRONTIERS</div>
+        <p style="color: #475569; font-size: 11px; text-transform: uppercase; letter-spacing: 3px;">Resource Portal • Hartselle/Huntsville Edition • 2026</p>
+    </footer>
+
+</body>
+</html>
